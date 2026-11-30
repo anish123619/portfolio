@@ -3,526 +3,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Tamang Anish, computer engineering student at Gachon University.">
-    <title>Tamang Anish | Portfolio</title>
-    <style>
-        :root {
-            --bg: #0b0a09;
-            --panel: #14110f;
-            --line: #2c2520;
-            --text: #f1ece6;
-            --muted: #9a8f85;
-            --red: #ff2d2d;
-            --orange: #ff7a00;
-            --amber: #ffc400;
-            --cyan: #00e5ff;
-            --fire: linear-gradient(90deg, #ff2d2d, #ff7a00, #ffc400, #ff2d2d);
-            --tape: repeating-linear-gradient(-45deg, #ffc400 0 8px, #111 8px 16px);
-        }
+    <title>Tamang Anish | Web Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Tamang Anish, computer engineering student at Gachon University. Real-time web apps with Firebase and WebRTC, React projects and API-driven JavaScript.">
+    <meta name="author" content="Tamang Anish">
+    <meta name="theme-color" content="#0b0a09">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="canonical" href="https://anish123619.github.io/portfolio/">
 
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+    <!-- Social preview (Open Graph / Twitter) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tamang Anish | Web Developer Portfolio">
+    <meta property="og:description" content="Real-time chat app Gaze, React projects and API-driven JavaScript by a Gachon University computer engineering student.">
+    <meta property="og:url" content="https://anish123619.github.io/portfolio/">
+    <meta property="og:image" content="https://anish123619.github.io/portfolio/images/og-anish.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
-        body {
-            margin: 0;
-            background:
-                linear-gradient(rgba(255, 122, 0, 0.035) 1px, transparent 1px) 0 0 / 100% 48px,
-                radial-gradient(ellipse at 80% -10%, rgba(255, 45, 45, 0.22), transparent 55%),
-                radial-gradient(ellipse at 0% 40%, rgba(255, 122, 0, 0.08), transparent 50%),
-                var(--bg);
-            color: var(--text);
-            font-family: "Consolas", "SF Mono", "Courier New", monospace;
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-
-        .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
-
-        a:focus-visible, .btn:focus-visible {
-            outline: 3px solid var(--cyan);
-            outline-offset: 3px;
-        }
-
-        /* Top bar */
-        .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background: rgba(11, 10, 9, 0.9);
-            backdrop-filter: blur(8px);
-            border-bottom: 2px solid var(--red);
-        }
-        .topbar .wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 58px;
-        }
-        .brand {
-            color: var(--text);
-            font-weight: 900;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-        .brand::before { content: "\2622  "; color: var(--amber); }
-        nav { display: flex; gap: 8px; }
-        nav a {
-            padding: 6px 14px;
-            color: var(--muted);
-            font-weight: 800;
-            font-size: 0.85rem;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            border: 1px solid transparent;
-            transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-        }
-        nav a:hover {
-            color: #000;
-            background: var(--amber);
-            border-color: var(--amber);
-        }
-
-        /* Scrolling warning ticker */
-        .ticker {
-            overflow: hidden;
-            background: var(--tape);
-            border-bottom: 2px solid #000;
-        }
-        .ticker div {
-            display: inline-block;
-            padding: 4px 0;
-            white-space: nowrap;
-            background: #111;
-            color: var(--amber);
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            animation: scroll 28s linear infinite;
-        }
-        @keyframes scroll {
-            from { transform: translateX(0); }
-            to   { transform: translateX(-50%); }
-        }
-
-        /* Hero */
-        .hero {
-            display: grid;
-            grid-template-columns: 1fr 360px;
-            gap: 64px;
-            align-items: center;
-            padding: 72px 0 80px;
-        }
-
-        .photo-frame {
-            position: relative;
-            width: 360px;
-            aspect-ratio: 4 / 5;
-            order: 2;
-            animation: rise 0.7s ease-out both;
-        }
-        .photo-frame::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            transform: translate(-18px, 18px);
-            background: var(--fire);
-            background-size: 200% 100%;
-            clip-path: polygon(0 0, 88% 0, 100% 12%, 100% 100%, 12% 100%, 0 88%);
-            box-shadow: 0 0 40px rgba(255, 45, 45, 0.5);
-            animation: shift 4s ease-in-out infinite;
-        }
-        .profile-img {
-            position: relative;
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            background: var(--panel);
-            clip-path: polygon(0 0, 88% 0, 100% 12%, 100% 100%, 12% 100%, 0 88%);
-            filter: contrast(1.1) saturate(1.05);
-        }
-        .photo-frame::after {
-            content: "TAMANG ANISH";
-            position: absolute;
-            right: 0;
-            bottom: -34px;
-            padding: 3px 10px;
-            background: var(--amber);
-            color: #000;
-            font-size: 0.7rem;
-            font-weight: 900;
-            letter-spacing: 0.14em;
-        }
-
-        @keyframes rise {
-            from { opacity: 0; transform: translateY(16px); }
-            to   { opacity: 1; transform: none; }
-        }
-        @keyframes shift {
-            0%, 100% { background-position: 0% 50%; }
-            50%      { background-position: 100% 50%; }
-        }
-
-        /* Fire / glitch headline (your h1 style) */
-        h1 {
-            position: relative;
-            display: inline-block;
-            margin: 0 0 24px;
-            padding-bottom: 18px;
-            font-size: clamp(2.2rem, 7vw, 4.2rem);
-            font-weight: 900;
-            line-height: 1.05;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            background: var(--fire);
-            background-size: 300% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            filter: drop-shadow(0 0 14px rgba(255, 45, 45, 0.55));
-            animation: shift 4s ease-in-out infinite;
-        }
-        h1::before {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            left: 0;
-            background: none;
-            -webkit-text-fill-color: var(--cyan);
-            color: var(--cyan);
-            animation: glitch 3.2s infinite steps(1);
-        }
-        h1::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            height: 8px;
-            background: var(--tape);
-            transform: scaleX(0);
-            transform-origin: left;
-            animation: draw 0.9s 0.3s ease-out forwards;
-        }
-        h1 span {
-            display: block;
-            margin-top: 8px;
-            font-size: 0.3em;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            -webkit-text-fill-color: var(--muted);
-            color: var(--muted);
-        }
-        h1 span::before {
-            content: "// ";
-            -webkit-text-fill-color: var(--red);
-            color: var(--red);
-        }
-
-        @keyframes glitch {
-            0%, 90%, 100% { transform: none; clip-path: inset(0 0 100% 0); }
-            91% { transform: translate(-4px, 1px); clip-path: inset(10% 0 60% 0); }
-            94% { transform: translate(3px, -1px); clip-path: inset(55% 0 15% 0); }
-            97% { transform: translate(-2px, 0); clip-path: inset(30% 0 40% 0); }
-        }
-        @keyframes draw { to { transform: scaleX(1); } }
-
-        .role {
-            margin: 0 0 16px;
-            color: var(--amber);
-            font-size: 1.1rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-        .intro {
-            margin: 0 0 32px;
-            max-width: 46ch;
-            color: var(--muted);
-        }
-        .intro::before { content: "$ "; color: var(--red); font-weight: 800; }
-        .intro::after {
-            content: "\2588";
-            margin-left: 4px;
-            color: var(--orange);
-            animation: blink 1s steps(1) infinite;
-        }
-        @keyframes blink { 50% { opacity: 0; } }
-
-        .actions { display: flex; flex-wrap: wrap; gap: 14px; }
-        .btn {
-            display: inline-block;
-            padding: 13px 26px;
-            font-weight: 900;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            border: 2px solid var(--orange);
-            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-            transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-        }
-        .btn.primary { background: var(--fire); background-size: 200% 100%; color: #000; border-color: transparent; }
-        .btn.ghost { background: transparent; color: var(--orange); }
-        .btn:hover { transform: translateY(-3px); background: var(--amber); border-color: var(--amber); color: #000; }
-
-        /* Numbered sections */
-        main { counter-reset: sec; }
-        section.block {
-            counter-increment: sec;
-            padding: 56px 0;
-            border-top: 1px solid var(--line);
-        }
-        h2 {
-            position: relative;
-            display: inline-block;
-            margin: 0 0 26px;
-            padding: 0 0 10px 62px;
-            font-size: 1.6rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            background: var(--fire);
-            background-size: 300% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            animation: shift 6s ease-in-out infinite;
-        }
-        h2::before {
-            content: "0" counter(sec);
-            position: absolute;
-            left: 0;
-            top: 0;
-            -webkit-text-fill-color: var(--red);
-            color: var(--red);
-            font-size: 1.1rem;
-            letter-spacing: 0.1em;
-        }
-        h2::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            height: 5px;
-            background: var(--tape);
-        }
-        .about p { margin: 0; max-width: 68ch; color: #d3cbc3; }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-        .skills li {
-            padding: 10px 20px;
-            background: var(--panel);
-            border: 1px solid var(--orange);
-            font-weight: 800;
-            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-            transition: background 0.15s ease, color 0.15s ease;
-        }
-        .skills li::before { content: "\25B2  "; color: var(--amber); font-size: 0.8em; }
-        .skills li:hover { background: var(--amber); color: #000; }
-        .skills li:hover::before { color: var(--red); }
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            counter-reset: proj;
-        }
-        .projects li {
-            position: relative;
-            counter-increment: proj;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            padding: 28px 24px 24px;
-            background: var(--panel);
-            border: 1px solid var(--line);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-        }
-        /* corner brackets */
-        .projects li::before,
-        .projects li::after {
-            content: "";
-            position: absolute;
-            width: 22px;
-            height: 22px;
-            border: 3px solid var(--red);
-            transition: border-color 0.18s ease;
-        }
-        .projects li::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
-        .projects li::after  { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
-        .projects li:hover,
-        .projects li:focus-within {
-            transform: translateY(-5px);
-            border-color: var(--orange);
-            box-shadow: 0 0 30px rgba(255, 90, 0, 0.4);
-        }
-        .projects li:hover::before, .projects li:hover::after,
-        .projects li:focus-within::before, .projects li:focus-within::after { border-color: var(--amber); }
-        .projects strong {
-            color: var(--red);
-            font-size: 0.78rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-        }
-        .projects .title { font-size: 1.25rem; font-weight: 900; }
-        .projects p { margin: 0 0 14px; color: var(--muted); }
-        .projects a.open {
-            margin-top: auto;
-            align-self: flex-start;
-            color: var(--amber);
-            font-weight: 800;
-            text-decoration: none;
-            border-bottom: 2px solid var(--amber);
-        }
-        .projects a.open::after {
-            content: "  \2192";
-            position: static;
-            width: auto;
-            height: auto;
-            border: 0;
-        }
-        .projects a.open:hover { color: var(--red); border-color: var(--red); }
-
-        footer {
-            padding: 36px 0 52px;
-            border-top: 6px solid transparent;
-            border-image: var(--tape) 6;
-            color: var(--muted);
-            font-size: 0.8rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-        footer::before { content: "\26A0  "; color: var(--amber); }
-
-        @media (prefers-reduced-motion: reduce) {
-            .ticker div, h1, h2, .photo-frame, .photo-frame::before, .intro::after { animation: none; }
-            h1::before { display: none; }
-            h1::after { animation: none; transform: scaleX(1); }
-            nav a, .btn, .skills li, .projects li { transition: none; }
-            html { scroll-behavior: auto; }
-        }
-
-        @media (max-width: 820px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 64px;
-                padding: 44px 0 56px;
-                text-align: center;
-                justify-items: center;
-            }
-            .photo-frame { order: 0; width: min(300px, 78vw); margin-left: 18px; }
-            .photo-frame::after { right: 50%; transform: translateX(50%); white-space: nowrap; }
-            .intro { margin-left: auto; margin-right: auto; }
-            .actions { justify-content: center; }
-        }
-        @media (max-width: 480px) {
-            .brand { display: none; }
-            .topbar .wrap { justify-content: center; }
-            nav a { padding: 6px 10px; }
-            h2 { padding-left: 52px; font-size: 1.35rem; }
-            .projects li:hover, .projects li:focus-within { transform: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/main.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="topbar">
-        <div class="wrap">
-            <a class="brand" href="#top">Tamang Anish</a>
-            <nav>
+    <!-- ===== Top bar ===== -->
+    <header class="topbar" id="top">
+        <div class="wrap topbar-inner">
+            <a class="logo" href="#top" aria-label="Tamang Anish, back to top">
+                <span class="logo-mark" aria-hidden="true">TA</span>
+                <span class="logo-text">TAMANG ANISH</span>
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="siteNav" aria-label="Main">
                 <a href="#about">About</a>
-                <a href="#skills">Skills</a>
+                <a href="#gaze">Gaze</a>
                 <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#journey">Journey</a>
+                <a href="#contact" class="nav-cta">Contact</a>
             </nav>
         </div>
-    </div>
-
-    <div class="ticker" aria-hidden="true">
-        <div>
-            &#9888; Portfolio online &nbsp;&nbsp;&#9888; Computer Engineering &nbsp;&nbsp;&#9888; Gachon University &nbsp;&nbsp;&#9888; Web development in progress &nbsp;&nbsp;
-            &#9888; Portfolio online &nbsp;&nbsp;&#9888; Computer Engineering &nbsp;&nbsp;&#9888; Gachon University &nbsp;&nbsp;&#9888; Web development in progress &nbsp;&nbsp;
-        </div>
-    </div>
-
-    <div class="wrap" id="top">
-
-        <!-- Hero Section -->
-        <header class="hero">
-            <div class="photo-frame">
-                <img src="anish.jpeg" alt="Profile photo of Tamang Anish" class="profile-img">
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>⚠ OPEN TO INTERNSHIPS</span><span>⚠ REAL-TIME APPS WITH FIREBASE &amp; WEBRTC</span><span>⚠ REACT · JAVASCRIPT · APIS</span><span>⚠ GACHON UNIVERSITY</span><span>⚠ ACCESSIBLE · RESPONSIVE · FAST</span>
+                <span>⚠ OPEN TO INTERNSHIPS</span><span>⚠ REAL-TIME APPS WITH FIREBASE &amp; WEBRTC</span><span>⚠ REACT · JAVASCRIPT · APIS</span><span>⚠ GACHON UNIVERSITY</span><span>⚠ ACCESSIBLE · RESPONSIVE · FAST</span>
             </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ===== Hero ===== -->
+        <section class="hero wrap">
             <div class="hero-text">
-                <h1 data-text="Tamang Anish">Tamang Anish <span>2026/11/09</span></h1>
-                <p class="role">Computer Engineering, Gachon University</p>
-                <p class="intro">I build responsive web applications and enjoy learning new tools along the way.</p>
-                <div class="actions">
-                    <a class="btn primary" href="#projects">View projects</a>
-                    <a class="btn ghost" href="https://github.com/anish123619" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <p class="eyebrow">// COMPUTER ENGINEERING · GACHON UNIVERSITY</p>
+                <h1 class="glitch" data-text="TAMANG ANISH">TAMANG ANISH</h1>
+                <div class="tape" aria-hidden="true"></div>
+                <p class="terminal"><span class="prompt">$</span> <span id="typed">I build real-time web apps.</span><span class="caret" aria-hidden="true"></span></p>
+                <p class="lead">I'm a computer engineering student who likes turning ideas into fast, accessible websites. I built the real-time chat and social features of <a href="#gaze">Gaze</a>, our team's Firebase chat app, plus a series of React and API projects.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-fire" href="#projects">View projects</a>
+                    <a class="btn btn-ghost" href="https://anish123619.github.io/web-programming/team-project/team-project.html" target="_blank" rel="noopener">Try Gaze live ↗</a>
+                    <a class="btn btn-ghost" href="https://github.com/anish123619" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+                <ul class="stats" aria-label="Quick facts">
+                    <li><strong data-count="15">15</strong><span>live projects</span></li>
+                    <li><strong data-count="12">12</strong><span>weeks of coursework</span></li>
+                    <li><strong data-count="6">6</strong><span>public APIs used</span></li>
+                    <li><strong data-count="5">5</strong><span>person team project</span></li>
+                </ul>
+            </div>
+            <figure class="hero-photo">
+                <img src="images/anish.webp" width="638" height="840" alt="Tamang Anish standing on a mountain trail" fetchpriority="high">
+                <figcaption>TAMANG ANISH</figcaption>
+            </figure>
+        </section>
+
+        <!-- ===== About ===== -->
+        <section class="block wrap reveal" id="about" aria-labelledby="about-title">
+            <h2 class="section-title" id="about-title"><span>01</span> About me</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Hello! I'm <strong>Tamang Anish</strong>, a computer engineering student at Gachon University. I enjoy the moment a page goes from a sketch to something people can actually use, and I care about the details that make it feel good: speed, accessibility and a layout that works on every screen.</p>
+                    <p>This semester I went from plain HTML to <strong>React</strong>, <strong>public APIs</strong> and a <strong>real-time Firebase app</strong> with voice and video calls. I'm looking for internships and projects where I can keep building things like that.</p>
+                </div>
+                <dl class="facts">
+                    <div><dt>Studying</dt><dd>Computer Engineering</dd></div>
+                    <div><dt>University</dt><dd>Gachon University, Korea</dd></div>
+                    <div><dt>Focus</dt><dd>Front-end &amp; real-time web</dd></div>
+                    <div><dt>Status</dt><dd><span class="dot" aria-hidden="true"></span>Open to internships</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ===== Featured project: Gaze ===== -->
+        <section class="block wrap reveal" id="gaze" aria-labelledby="gaze-title">
+            <h2 class="section-title" id="gaze-title"><span>02</span> Featured: Gaze</h2>
+            <article class="featured">
+                <div class="featured-info">
+                    <p class="badge">TEAM 12 PROJECT · 5 MEMBERS</p>
+                    <h3>Gaze: real-time chat, calls, stories and polls</h3>
+                    <p>A full chat web app that runs in the browser on phones and laptops. Friends can message each other, make voice and video calls, share 24-hour stories, run polls in groups and personalise the app with themes, all synced live through Firebase.</p>
+                    <div class="role">
+                        <h4>My role: real-time chat &amp; social features</h4>
+                        <p>I built the messaging system and social side of the app: chats and the chat list, friends and people search, groups, stories, polls and notes (<code>chat.js</code>, <code>chat-list.js</code>, <code>people.js</code>, <code>groups.js</code>, <code>stories.js</code>, <code>polls.js</code>, <code>notes.js</code>).</p>
+                    </div>
+                    <ul class="checklist">
+                        <li>Live 1-to-1 and group messaging with photos and voice messages</li>
+                        <li>Voice &amp; video calls with WebRTC</li>
+                        <li>24-hour stories with viewers, plus polls in group chats</li>
+                        <li>Friend requests protected by Firebase security rules</li>
+                        <li>5 themes, dark mode, profile and settings</li>
+                    </ul>
+                    <ul class="tags" aria-label="Technologies">
+                        <li>Firebase Auth</li><li>Realtime Database</li><li>WebRTC</li><li>JavaScript</li><li>Bootstrap 4</li><li>GitHub Pages</li>
+                    </ul>
+                    <div class="hero-actions">
+                        <a class="btn btn-fire" href="https://anish123619.github.io/web-programming/team-project/team-project.html" target="_blank" rel="noopener">Open live app ↗</a>
+                        <a class="btn btn-ghost" href="https://github.com/anish123619/web-programming/tree/main/team-project" target="_blank" rel="noopener">Source &amp; README ↗</a>
+                    </div>
+                </div>
+                <div class="gallery" aria-label="Gaze screenshots">
+                    <figure class="gallery-main">
+                        <img id="galleryMain" src="images/gaze/chat.webp" width="760" height="1520" alt="Gaze chat screen with messages" loading="lazy">
+                    </figure>
+                    <div class="gallery-thumbs" role="group" aria-label="Choose a screenshot">
+                        <button class="thumb is-active" aria-pressed="true" data-src="images/gaze/chat.webp" data-alt="Gaze chat screen with messages"><img src="images/gaze/chat.webp" alt="" loading="lazy"><span>Chat</span></button>
+                        <button class="thumb" aria-pressed="false" data-src="images/gaze/call.webp" data-alt="Gaze video call screen"><img src="images/gaze/call.webp" alt="" loading="lazy"><span>Call</span></button>
+                        <button class="thumb" aria-pressed="false" data-src="images/gaze/story.webp" data-alt="Gaze story viewer"><img src="images/gaze/story.webp" alt="" loading="lazy"><span>Story</span></button>
+                        <button class="thumb" aria-pressed="false" data-src="images/gaze/poll.webp" data-alt="A poll inside a Gaze group chat"><img src="images/gaze/poll.webp" alt="" loading="lazy"><span>Poll</span></button>
+                        <button class="thumb" aria-pressed="false" data-src="images/gaze/profile.webp" data-alt="Gaze profile page"><img src="images/gaze/profile.webp" alt="" loading="lazy"><span>Profile</span></button>
+                    </div>
+                </div>
+            </article>
+            <figure class="themes-strip reveal">
+                <img src="images/gaze/themes.webp" width="2400" height="380" alt="The five Gaze colour themes side by side" loading="lazy">
+                <figcaption>The 5 built-in themes, each with a dark mode.</figcaption>
+            </figure>
+        </section>
+
+        <!-- ===== Projects ===== -->
+        <section class="block wrap reveal" id="projects" aria-labelledby="projects-title">
+            <h2 class="section-title" id="projects-title"><span>03</span> More projects</h2>
+            <p class="section-lead">Everything here is live. Filter by technology or search by name.</p>
+
+            <div class="toolbar">
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button class="filter is-active" aria-pressed="true" data-filter="all">All</button>
+                    <button class="filter" aria-pressed="false" data-filter="react">React</button>
+                    <button class="filter" aria-pressed="false" data-filter="api">APIs</button>
+                    <button class="filter" aria-pressed="false" data-filter="js">JavaScript</button>
+                    <button class="filter" aria-pressed="false" data-filter="quality">Quality &amp; deploy</button>
+                </div>
+                <label class="search">
+                    <span class="visually-hidden">Search projects</span>
+                    <input type="search" id="projectSearch" placeholder="Search projects…" autocomplete="off">
+                </label>
+            </div>
+            <p class="result-count" id="resultCount" aria-live="polite">Showing 14 projects</p>
+
+            <ul class="cards" id="cards">
+                <li class="card" data-tags="react">
+                    <p class="card-meta">WEEK 12 · REACT STATE</p>
+                    <h3>Interactive Shopping Cart</h3>
+                    <p>Product list and cart built with <code>useState</code>: add and remove items, change quantities and see the total update instantly.</p>
+                    <ul class="tags"><li>React</li><li>useState</li><li>Vite</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/shopping-cart/dist/index.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/tree/main/shopping-cart" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="react api">
+                    <p class="card-meta">WEEK 12 · REACT EFFECTS</p>
+                    <h3>Weather Dashboard</h3>
+                    <p>Search any city and see its current weather, using <code>useEffect</code> with the Open-Meteo geocoding and forecast APIs.</p>
+                    <ul class="tags"><li>React</li><li>useEffect</li><li>Open-Meteo API</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/shopping-cart/dist/index.html#weather" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/tree/main/shopping-cart/src/weather" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="react api">
+                    <p class="card-meta">WEEK 12 · REACT EFFECTS</p>
+                    <h3>GitHub User Lookup</h3>
+                    <p>Type a username to fetch a GitHub profile and its stats from the GitHub REST API, with loading and error states.</p>
+                    <ul class="tags"><li>React</li><li>GitHub API</li><li>fetch</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/shopping-cart/dist/index.html#github" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/tree/main/shopping-cart/src/github" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="react">
+                    <p class="card-meta">WEEK 13 · REACT FORMS</p>
+                    <h3>Multi-Step Registration</h3>
+                    <p>A registration wizard built from controlled components, with validation on each step before you can continue.</p>
+                    <ul class="tags"><li>React</li><li>Forms</li><li>Validation</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/shopping-cart/dist/index.html#wizard" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/tree/main/shopping-cart/src/forms" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="react">
+                    <p class="card-meta">WEEK 13 · REACT FORMS</p>
+                    <h3>Course Feedback Form</h3>
+                    <p>A controlled feedback form with star ratings and validation, plus a student profile editor from the same week.</p>
+                    <ul class="tags"><li>React</li><li>Controlled inputs</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/shopping-cart/dist/index.html#feedback" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/tree/main/shopping-cart/src/forms" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="react">
+                    <p class="card-meta">WEEK 11 · REACT COMPONENTS</p>
+                    <h3>Student Card &amp; Course Catalog</h3>
+                    <p>Reusable React components that render a student ID card and a course catalog from data passed in as props.</p>
+                    <ul class="tags"><li>React</li><li>Components</li><li>Props</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/student-card/dist/index.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/tree/main/student-card" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="react">
+                    <p class="card-meta">WEEK 11 · REACT PROPS</p>
+                    <h3>Portfolio Gallery</h3>
+                    <p>A project gallery made of small React components, each card filled from props.</p>
+                    <ul class="tags"><li>React</li><li>Props</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/portfolio-gallery/build/index.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/tree/main/portfolio-gallery" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="api js">
+                    <p class="card-meta">WEEK 7 · FETCH API</p>
+                    <h3>Book Finder</h3>
+                    <p>Search books by title or author with the Open Library API, with cover images and publishing details.</p>
+                    <ul class="tags"><li>JavaScript</li><li>Open Library API</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/week07/book-finder.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/blob/main/week07/book-finder.html" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="api js">
+                    <p class="card-meta">WEEK 6 · FETCH API</p>
+                    <h3>Pokémon Explorer</h3>
+                    <p>Look up any Pokémon and see its sprite, types, abilities and stats, fetched live from PokéAPI.</p>
+                    <ul class="tags"><li>JavaScript</li><li>PokéAPI</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/week06/pokemon.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/blob/main/week06/pokemon.html" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="api js">
+                    <p class="card-meta">WEEK 6 · FETCH API</p>
+                    <h3>Country Explorer</h3>
+                    <p>Browse and search countries by region, with flags, capitals and populations from a public countries API.</p>
+                    <ul class="tags"><li>JavaScript</li><li>REST API</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/week06/country_explorer.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/blob/main/week06/country_explorer.html" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="api js">
+                    <p class="card-meta">WEEK 6 · FETCH API</p>
+                    <h3>Seoul Weather</h3>
+                    <p>Current weather for Seoul from the Open-Meteo forecast API, one of my first projects with live data.</p>
+                    <ul class="tags"><li>JavaScript</li><li>Open-Meteo API</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/week06/Seoul_weather.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/blob/main/week06/Seoul_weather.html" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="js">
+                    <p class="card-meta">WEEK 5 · JAVASCRIPT</p>
+                    <h3>Grade Calculator</h3>
+                    <p>Enter an exam score and get the letter grade instantly, with input checks for empty or out-of-range values.</p>
+                    <ul class="tags"><li>JavaScript</li><li>DOM</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/week05/Grade-calculator.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/blob/main/week05/Grade-calculator.html" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="quality">
+                    <p class="card-meta">WEEK 9 · ACCESSIBILITY &amp; PERFORMANCE</p>
+                    <h3>Accessibility &amp; Lighthouse audits</h3>
+                    <p>Accessibility fixes and scores, plus Lighthouse performance reports for Gaze and my personal site.</p>
+                    <ul class="tags"><li>Accessibility</li><li>Lighthouse</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/week09/week09-01/Accessibility-score.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/tree/main/week09" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+                <li class="card" data-tags="quality">
+                    <p class="card-meta">WEEK 10 · DEPLOYMENT</p>
+                    <h3>Custom 404 page</h3>
+                    <p>A friendly "page not found" page deployed with GitHub Pages, part of the Git &amp; deployment weeks.</p>
+                    <ul class="tags"><li>GitHub Pages</li><li>Git</li></ul>
+                    <div class="card-links"><a href="https://anish123619.github.io/web-programming/week10/week10-02/Exercises.html" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/anish123619/web-programming/tree/main/week10" target="_blank" rel="noopener">Code ↗</a></div>
+                </li>
+            </ul>
+            <p class="empty" id="emptyState" hidden>No projects match that. Try another word or filter.</p>
+            <p class="all-work">Want everything? <a href="https://anish123619.github.io/web-programming/" target="_blank" rel="noopener">Browse all my coursework ↗</a></p>
+        </section>
+
+        <!-- ===== Skills ===== -->
+        <section class="block wrap reveal" id="skills" aria-labelledby="skills-title">
+            <h2 class="section-title" id="skills-title"><span>04</span> Skills</h2>
+            <div class="skill-grid">
+                <div class="skill-box">
+                    <h3>Languages</h3>
+                    <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript (ES6+)</li><li>Python</li></ul>
+                </div>
+                <div class="skill-box">
+                    <h3>Front-end</h3>
+                    <ul class="tags"><li>React</li><li>Hooks: useState, useEffect</li><li>Vite</li><li>Bootstrap</li><li>Responsive design</li></ul>
+                </div>
+                <div class="skill-box">
+                    <h3>Real-time &amp; data</h3>
+                    <ul class="tags"><li>Firebase Auth</li><li>Realtime Database</li><li>Security rules</li><li>WebRTC</li><li>REST APIs &amp; fetch</li></ul>
+                </div>
+                <div class="skill-box">
+                    <h3>Tools &amp; quality</h3>
+                    <ul class="tags"><li>Git &amp; GitHub</li><li>GitHub Pages</li><li>Chrome DevTools</li><li>Lighthouse</li><li>Web accessibility</li></ul>
                 </div>
             </div>
-        </header>
+        </section>
 
-        <main>
-            <!-- Bio Section -->
-            <section class="block about" id="about">
-                <h2>About Me</h2>
-                <p>Hello! I'm Tamang Anish, a passionate computer engineering student at Gachon University. I'm focused on modern web development, building responsive applications, and continuously expanding my technical skill set.</p>
-            </section>
+        <!-- ===== Journey ===== -->
+        <section class="block wrap reveal" id="journey" aria-labelledby="journey-title">
+            <h2 class="section-title" id="journey-title"><span>05</span> My semester journey</h2>
+            <ol class="timeline">
+                <li><span class="when">Weeks 2–4</span><h3>HTML &amp; CSS foundations</h3><p>About 35 practice pages: semantic HTML, layout and styling.</p></li>
+                <li><span class="when">Week 5</span><h3>JavaScript basics</h3><p>Counter, grade calculator and loops: events, variables and the DOM.</p></li>
+                <li><span class="when">Weeks 6–7</span><h3>Fetching real data</h3><p>Six apps powered by public APIs, ending with the Book Finder.</p></li>
+                <li><span class="when">Weeks 8–9</span><h3>Challenges, accessibility &amp; performance</h3><p>Coding challenges, accessibility fixes and Lighthouse audits.</p></li>
+                <li><span class="when">Week 10</span><h3>Git, GitHub &amp; deployment</h3><p>Version control, a portfolio page and a custom 404 page on GitHub Pages.</p></li>
+                <li><span class="when">Weeks 11–13</span><h3>React</h3><p>Components and props, state, effects and forms: carts, dashboards and wizards.</p></li>
+                <li class="is-highlight"><span class="when">Team project</span><h3>Gaze</h3><p>A real-time chat app with calls, stories and polls, built by our team of five.</p></li>
+            </ol>
+        </section>
 
-            <!-- Skills Section -->
-            <section class="block" id="skills">
-                <h2>Skills</h2>
-                <ul class="skills">
-                    <li>HTML, CSS, JavaScript</li>
-                    <li>Python Programming</li>
-                    <li>Git &amp; GitHub Version Control</li>
-                </ul>
-            </section>
+        <!-- ===== Contact ===== -->
+        <section class="block wrap reveal" id="contact" aria-labelledby="contact-title">
+            <h2 class="section-title" id="contact-title"><span>06</span> Contact</h2>
+            <div class="contact-box">
+                <p class="contact-lead">Have an internship, a project or just a question? I'd love to hear from you.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-fire" href="https://github.com/anish123619" target="_blank" rel="noopener">Message me on GitHub ↗</a>
+                    <a class="btn btn-ghost" href="https://github.com/anish123619/web-programming" target="_blank" rel="noopener">Course repository ↗</a>
+                    <a class="btn btn-ghost" href="https://github.com/anish123619/portfolio" target="_blank" rel="noopener">This site's code ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
-            <!-- Course Projects Section -->
-            <section class="block" id="projects">
-                <h2>Course Projects</h2>
-                <ul class="projects">
-                    <li>
-                        <strong>Project 1</strong>
-                        <span class="title">Book Finder</span>
-                        <p>A web app for searching and managing books.</p>
-                        <a class="open" href="https://anish123619.github.io/web-programming/week07/book-finder.html" target="_blank" rel="noopener noreferrer">Open Book Finder</a>
-                    </li>
-                    <li>
-                        <strong>Project 2</strong>
-                        <span class="title">Web Chat</span>
-                        <p>A website for chat and communication.</p>
-                        <a class="open" href="https://anish123619.github.io/web-programming/team-project/team-project.html" target="_blank" rel="noopener noreferrer">Open Web Chat</a>
-                    </li>
-                    <li>
-                        <strong>Project 3</strong>
-                        <span class="title">My github live.</span>
-                        <p>My web-programming repo.</p>
-                        <a class="open" href="https://anish123619.github.io/web-programming/team-project/team-project.html" target="_blank" rel="noopener noreferrer">Web-programming github link.</a>
-                    </li>
-                </ul>
-            </section>
-        </main>
-
-        <footer>&copy; 2026 Tamang Anish</footer>
-    </div>
-
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <p>&copy; <span id="year">2026</span> Tamang Anish · Built with HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</p>
+            <a href="#top" class="to-top">Back to top ↑</a>
+        </div>
+    </footer>
 </body>
 </html>
