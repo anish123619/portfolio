@@ -16,7 +16,7 @@ Personal portfolio of **Tamang Anish**, computer engineering student at Gachon U
 | **More projects** | 14 live projects (React, public APIs, JavaScript, accessibility and deployment) with **filters** and **search** |
 | **Skills** | Languages, front-end, real-time and data, tools and quality |
 | **Journey** | Week-by-week timeline of the semester |
-| **Contact** | Links to GitHub and the course repository |
+| **Contact** | Email, LinkedIn and GitHub |
 
 ## Featured project: Gaze
 
@@ -67,6 +67,12 @@ cd portfolio
 python -m http.server 8000
 # open http://localhost:8000
 ```
+
+## Contact
+
+- Email: [tamanganish296@gmail.com](mailto:tamanganish296@gmail.com)
+- LinkedIn: https://www.linkedin.com/in/anish-tamang-909101370/
+- GitHub: https://github.com/anish123619
 
 ## Related
 
