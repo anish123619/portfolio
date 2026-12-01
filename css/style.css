@@ -369,3 +369,20 @@ code {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Exercise 1: Bio with a character counter */
+.bio-box { margin-top: 22px; max-width: 560px; }
+.bio-label { display: block; margin-bottom: 6px; font-weight: 800; }
+.bio-input { width: 100%; padding: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); font: inherit; resize: vertical; }
+.bio-input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.bio-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.bio-count { margin: 0; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+.bio-count.bio-warn { color: var(--amber); }
+.bio-count.bio-full { color: var(--red); }
+.bio-clear { background: none; cursor: pointer; font: inherit; font-size: 0.8rem; padding: 6px 14px; }
+.bio-clear:disabled { opacity: 0.4; cursor: default; }
+.bio-bar { height: 4px; margin-top: 8px; background: var(--line); }
+.bio-fill { display: block; height: 100%; background: var(--cyan); transition: width 0.15s ease; }
+.bio-fill.bio-warn { background: var(--amber); }
+.bio-fill.bio-full { background: var(--red); }
