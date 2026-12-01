@@ -292,6 +292,9 @@ code {
 .card-links a:hover { text-decoration: underline; }
 .card[hidden] { display: none; }
 .empty { color: var(--muted); padding: 24px; border: 1px dashed var(--line); text-align: center; }
+.empty p { margin: 0 0 4px; }
+.empty .btn { margin-top: 12px; background: none; cursor: pointer; font-family: var(--mono); }
+.empty[hidden], .empty .btn[hidden] { display: none; }
 .all-work { margin-top: 26px; color: var(--muted); }
 .all-work a { font-weight: 800; }
 
@@ -337,7 +340,8 @@ code {
     .featured { padding: 22px; }
     .gallery { grid-template-columns: 1fr; }
     .gallery-main img { max-height: 480px; }
-    .gallery-thumbs { grid-template-columns: repeat(5, 1fr); }
+    .gallery-thumbs { grid-template-columns: repeat(5, 1fr); order: -1; }
+    .thumb { padding: 4px; }
 }
 
 @media (max-width: 760px) {

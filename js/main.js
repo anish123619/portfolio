@@ -122,6 +122,11 @@
                 mainImg.alt = btn.dataset.alt;
                 mainImg.style.opacity = '1';
             }, reduceMotion ? 0 : 150);
+            // On small screens the big image may be off screen: bring it into view
+            const box = mainImg.getBoundingClientRect();
+            if (box.top < 70 || box.bottom > window.innerHeight) {
+                mainImg.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+            }
         });
     });
 
@@ -131,6 +136,8 @@
     const search = document.getElementById('projectSearch');
     const count = document.getElementById('resultCount');
     const empty = document.getElementById('emptyState');
+    const emptyText = document.getElementById('emptyText');
+    const searchAll = document.getElementById('searchAll');
     let activeFilter = 'all';
 
     function applyFilters() {
@@ -146,19 +153,30 @@
         });
         count.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}`;
         empty.hidden = shown !== 0;
+
+        // If a filter hides the match, offer to search every project instead
+        if (shown === 0) {
+            const label = document.querySelector(`.filter[data-filter="${activeFilter}"]`).textContent;
+            const inOthers = q && cards.some(card => card.textContent.toLowerCase().includes(q));
+            emptyText.textContent = activeFilter !== 'all' && inOthers
+                ? `No ${label} projects match "${search.value.trim()}", but other projects do.`
+                : 'No projects match that. Try another word or filter.';
+            searchAll.hidden = !(activeFilter !== 'all' && inOthers);
+        }
     }
 
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            activeFilter = btn.dataset.filter;
-            filterBtns.forEach(b => {
-                const on = b === btn;
-                b.classList.toggle('is-active', on);
-                b.setAttribute('aria-pressed', String(on));
-            });
-            applyFilters();
+    function setFilter(name) {
+        activeFilter = name;
+        filterBtns.forEach(b => {
+            const on = b.dataset.filter === name;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', String(on));
         });
-    });
+        applyFilters();
+    }
+
+    filterBtns.forEach(btn => btn.addEventListener('click', () => setFilter(btn.dataset.filter)));
+    if (searchAll) searchAll.addEventListener('click', () => setFilter('all'));
     if (search) search.addEventListener('input', applyFilters);
     if (count) applyFilters();
 })();
