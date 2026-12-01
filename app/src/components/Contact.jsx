@@ -1,5 +1,6 @@
 import { EMAIL, GITHUB, LINKEDIN } from '../data';
 import { useReveal, withVisible } from '../hooks';
+import BioCounter from './BioCounter';
 
 function Contact() {
   const [ref, visible] = useReveal();
@@ -19,6 +20,7 @@ function Contact() {
         <p className="contact-email">
           Or write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </p>
+        <BioCounter />
         <div className="hero-actions">
           <a className="btn btn-fire" href={`mailto:${EMAIL}`}>✉ Email me</a>
           <a className="btn btn-ghost" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
