@@ -12,6 +12,7 @@ export const navLinks = [
   { id: 'gaze', label: 'Gaze' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
+  { id: 'react-lab', label: 'React Lab' },
   { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact', cta: true },
 ];

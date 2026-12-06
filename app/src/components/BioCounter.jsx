@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const MAX = 160;
+const MAX = 200;
 
 // Exercise 1: Bio with a character counter
 function BioCounter() {
@@ -21,24 +21,19 @@ function BioCounter() {
         name="bio"
         className="bio-input"
         rows="4"
-        maxLength={MAX}
         value={bio}
-        onChange={(e) => setBio(e.target.value)}
-        placeholder="Write a short bio, up to 160 characters…"
+        disabled={bio.length >= MAX}
+        onChange={(e) => setBio(e.target.value.slice(0, MAX))}
+        placeholder="Write a short bio, up to 200 characters…"
         aria-describedby="bio-count"
       />
       <div className="bio-row">
         <p id="bio-count" className={`bio-count bio-${state}`} aria-live="polite">
           {bio.length} / {MAX} characters
           {state === 'warn' && ` · ${left} left`}
-          {state === 'full' && ' · limit reached'}
+          {state === 'full' && ' · limit reached, use Clear to start again'}
         </p>
-        <button
-          type="button"
-          className="btn btn-ghost bio-clear"
-          onClick={() => setBio('')}
-          disabled={bio.length === 0}
-        >
+        <button type="button" className="btn btn-ghost bio-clear" onClick={() => setBio('')} disabled={bio.length === 0}>
           Clear
         </button>
       </div>

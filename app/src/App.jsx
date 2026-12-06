@@ -4,6 +4,7 @@ import About from './components/About';
 import Gaze from './components/Gaze';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
+import ReactLab from './components/ReactLab';
 import Journey from './components/Journey';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -19,6 +20,7 @@ function App() {
         <Gaze />
         <Projects />
         <Skills />
+        <ReactLab />
         <Journey />
         <Contact />
       </main>
