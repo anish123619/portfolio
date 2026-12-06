@@ -386,3 +386,25 @@ code {
 .bio-fill { display: block; height: 100%; background: var(--cyan); transition: width 0.15s ease; }
 .bio-fill.bio-warn { background: var(--amber); }
 .bio-fill.bio-full { background: var(--red); }
+
+
+/* React Lab */
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.lab-card { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--cyan); padding: 18px; }
+.lab-card h3 { margin: 0 0 12px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); }
+.lab-big { font-family: var(--mono); font-size: 2.2rem; margin: 0 0 10px; }
+.lab-small { font-size: 1.4rem; margin: 0 12px; }
+.lab-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.lab-btn { background: none; color: var(--amber); border: 1px solid rgba(255,196,0,.45); padding: 8px 14px; font: inherit; font-weight: 700; cursor: pointer; }
+.lab-btn:hover:not(:disabled) { background: rgba(255,196,0,.1); }
+.lab-btn:disabled { opacity: .4; cursor: default; }
+.lab-btn:focus-visible, .lab-input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.lab-input { width: 100%; padding: 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); font: inherit; }
+.lab-note { color: var(--muted); font-size: 0.85rem; margin: 10px 0 0; }
+.lab-err { color: var(--red); }
+.lab-user { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+.lab-user img { border-radius: 50%; }
+.lab-product { display: grid; gap: 2px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--line); font-size: 0.9rem; }
+.lab-product .in { color: #4ade80; font-style: normal; }
+.lab-product .out { color: var(--red); font-style: normal; }
+.lab-card .bio-box { margin-top: 0; }
