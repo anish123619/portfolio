@@ -408,3 +408,16 @@ code {
 .lab-product .in { color: #4ade80; font-style: normal; }
 .lab-product .out { color: var(--red); font-style: normal; }
 .lab-card .bio-box { margin-top: 0; }
+
+
+/* Week 8 homework: contact form with HTML5 validation styles */
+.cform { margin-top: 22px; max-width: 560px; display: grid; gap: 6px; }
+.cform h3 { margin: 0 0 6px; }
+.cform label { font-weight: 800; margin-top: 8px; }
+.cform input, .cform textarea { padding: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); font: inherit; width: 100%; }
+.cform textarea { resize: vertical; }
+.cform input:focus-visible, .cform textarea:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.cform input:valid:not(:placeholder-shown), .cform textarea:valid:not(:placeholder-shown) { border-color: #4ade80; }
+.cform input:invalid:not(:placeholder-shown), .cform textarea:invalid:not(:placeholder-shown) { border-color: var(--red); background: rgba(255, 45, 45, 0.08); }
+.cform button { justify-self: start; margin-top: 12px; cursor: pointer; border: 0; font: inherit; }
+.cform-ok { color: #4ade80; margin: 8px 0 0; }
